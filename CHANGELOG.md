@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.1.1 — 2026-12-18
+- AI: auto-picks a working Gemini model if the default is retired, trims the key, shows a clear reason when a key fails (wrong key, limit, location, API not allowed).
+- Settings: Test AI result shows on screen.
+
 ## v0.1.0 — 2026-12-18
 First version.
 - Website + Chrome extension from one codebase (`app/`), no build tools.
