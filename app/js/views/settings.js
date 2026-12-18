@@ -14,6 +14,7 @@ export function render(el) {
         <div class="field"><label>API key <a id="keyLink" target="_blank" href="${PROVIDERS[s.aiProvider]?.keyUrl}">get a free key ↗</a></label><input name="apiKey" type="password" value="${esc(s.apiKey)}" autocomplete="off"></div>
         <div class="field"><label>Model (leave empty for default: <span id="defModel">${PROVIDERS[s.aiProvider]?.model}</span>)</label><input name="model" value="${esc(s.model)}"></div>
         <button type="button" id="test">Test AI</button>
+        <div id="testOut" class="small" style="margin-top:8px"></div>
       </div>
       <div class="card"><h2>✉️ Email &amp; calendar</h2>
         <div class="field"><label>Open emails &amp; invites in</label><select name="mailClient">
@@ -51,13 +52,16 @@ export function render(el) {
     const f = Object.fromEntries(new FormData($('#sf', el)));
     const templates = {};
     Object.keys(f).filter(k => k.startsWith('tpl_')).forEach(k => { templates[k.slice(4)] = f[k]; delete f[k]; });
+    f.apiKey = String(f.apiKey || '').trim(); f.model = String(f.model || '').trim();
     Object.assign(db.settings, f, { interviewMinutes: Number(f.interviewMinutes) || 45, templates });
     save();
   };
   $('#sf', el).onsubmit = e => { e.preventDefault(); collect(); toast('Settings saved'); };
   $('#test', el).onclick = async e => {
     collect(); busy(e.target, true, 'Testing…');
-    try { const r = await testKey(); toast('AI works: ' + r.slice(0, 30)); } catch (err) { toast(err.message, 'err'); }
+    const out = $('#testOut', el);
+    try { const r = await testKey(); out.innerHTML = `<span style="color:var(--good)">✅ AI works (model: ${esc(r.model)}).</span>`; toast('AI works'); }
+    catch (err) { out.innerHTML = `<span style="color:var(--low)">❌ ${esc(err.message)}</span>`; toast('AI test failed', 'err'); }
     busy(e.target, false);
   };
   $('#exp', el).onclick = () => download(`talent-hub-backup-${new Date().toISOString().slice(0, 10)}.json`, exportAll(), 'application/json');
