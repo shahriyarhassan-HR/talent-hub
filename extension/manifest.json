@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Talent Hub – Lightweight TA Assistant",
   "short_name": "Talent Hub",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Capture candidate profiles from any page, score them against your JD with AI, and run your hiring pipeline. Free and local.",
   "action": {
     "default_popup": "popup.html",
